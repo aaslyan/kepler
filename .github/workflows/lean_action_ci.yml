@@ -1,0 +1,33 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: true
+          use-mathlib-cache: true
+
+      - name: Check for sorry and custom axioms
+        run: |
+          if grep -rnE "\bsorry\b|\badmit\b" Kepler Kepler.lean; then
+            echo "Found sorry or admit!"
+            exit 1
+          fi
+          if grep -rnE "^\s*axiom\b" Kepler Kepler.lean; then
+            echo "Found custom axiom!"
+            exit 1
+          fi
+
+      - name: Audit axioms of main theorems
+        run: |
+          printf 'import Kepler\n#print axioms Kepler.gauss_3d_lattice_kepler\n#print axioms Kepler.gauss_3d_lattice_kepler_optimal\n#print axioms Kepler.thue_2d_kepler\n#print axioms Kepler.thue_2d_kepler_optimal\n#print axioms Kepler.tendsto_packingDensityAt_hexPacking\n#print axioms Kepler.tendsto_packingDensityAt_fccPacking\n#print axioms Kepler.tendsto_packingDensityAt_hcpPacking\n#print axioms Kepler.hcpPacking_not_translate_of_lattice\n#print axioms Kepler.kepler3D_lower_bound\n' | lake env lean --stdin
