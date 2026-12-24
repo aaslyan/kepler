@@ -96,6 +96,17 @@ EOF
 
 Expected output: every theorem depends only on `[propext, Classical.choice, Quot.sound]`.
 
+## Palomar statement files
+
+`Challenge.lean` repeats the definitions of [`Kepler/Statement.lean`](Kepler/Statement.lean)
+verbatim and states `gauss_3d_covolume_ge`, `gauss_3d_lattice_kepler_optimal` and
+`thue_2d_kepler_optimal`; `Solution.lean` imports the development, which proves them under the
+same names. To check the pair the way the Palomar registry does (Linux, with `bwrap`):
+
+```bash
+./scripts/verify-comparator.sh
+```
+
 ## References
 
 - C. F. Gauss, *Untersuchungen über die Eigenschaften der positiven ternären quadratischen Formen von Ludwig August Seeber*, Göttingische Gelehrte Anzeigen (1831).

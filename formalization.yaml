@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Gauss's lattice Kepler theorem in 3D and Thue's theorem in 2D"
+  description: >-
+    A Lean 4 and Mathlib formalization of Gauss's theorem that every lattice packing of unit
+    spheres in R^3 has upper density at most pi/sqrt(18) (via the covolume bound |det T| >= 4
+    sqrt 2, equivalently Hermite's constant in dimension 3), and of Thue's theorem, in Fejes
+    Tóth's form, that every packing of unit disks in R^2, lattice or not, has upper density at
+    most pi/sqrt(12). Both bounds are shown sharp with exact asymptotic densities: the
+    hexagonal lattice in the plane, and in space both the face-centred cubic lattice and the
+    hexagonal close packing, which is shown not to be a translate of any lattice. Density is
+    the limsup, as R tends to infinity, of the fraction of the ball of radius R covered by the
+    unit balls, with Lebesgue measure on EuclideanSpace.
+  authors:
+    - "Ara Aslyan"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ara Aslyan"
+
+classification:
+  arxiv: ["math.MG", "math.NT"]
+  msc2020: ["52C17", "52C15", "11H31"]
+
+sources:
+  - title: "Untersuchungen über die Eigenschaften der positiven ternären quadratischen Formen von Ludwig August Seeber"
+    authors:
+      - "C. F. Gauss"
+    type: "article"
+    location: "Göttingische Gelehrte Anzeigen (1831)"
+    relationship: "formalizes"
+  - title: "Om nogle geometrisk-taltheoretiske Theoremer"
+    authors:
+      - "A. Thue"
+    type: "article"
+    location: "Forhandlingerne ved de Skandinaviske Naturforskeres 14 (1892), 352–353"
+    relationship: "formalizes"
+  - title: "Über einen geometrischen Satz"
+    authors:
+      - "L. Fejes Tóth"
+    type: "article"
+    location: "Mathematische Zeitschrift 46 (1940), 83–85"
+    relationship: "formalizes"
+    note: "The proof of Thue's theorem for arbitrary disk packings."
+
+related_formalizations:
+  - id: "doi:10.1017/fmp.2017.1"
+    relationship: "independent"
+    note: "T. C. Hales et al., A Formal Proof of the Kepler Conjecture (Forum of Mathematics, Pi 5, 2017): the full non-lattice Kepler conjecture in HOL Light and Isabelle (Flyspeck)."
+
+status:
+  scope: >-
+    Formalized in full: Gauss's covolume bound and density bound for 3D lattice packings,
+    Thue's density bound for arbitrary 2D packings (with an explicit finite-radius form), and
+    sharpness via the hexagonal, FCC and HCP packings with exact limiting densities. Not
+    formalized: the Kepler conjecture for non-lattice packings in 3D (stated in the
+    development as KeplerConjecture3D, not proved), and lattice packings in dimensions other
+    than 2 and 3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "Google Antigravity"
+      tool_setup: >-
+        The Lean code was written by AI agents in Google Antigravity working directly in the repository (editing files and running lake build), under the author's direction. The specific model versions used were not recorded.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine, with cloud-hosted models"
+      prompting_notes: "not recorded"
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Used for the Palomar packaging only: the agent moved the definitions used by the statements into Kepler/Statement.lean so that the verbatim copy in Challenge.lean elaborates identically, added the Palomar statement files, LICENSE and this metadata, and ran the Comparator check, under the author's direction.
+      cost:
+        wall_time: "a few hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation for builds and Comparator, with a cloud-hosted model"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The author chose the results (Gauss's lattice bound in 3D, Thue's bound in 2D, sharpness by the hexagonal, FCC and HCP packings) and guided the agent through the development. The agent wrote the Lean proofs. Correctness of the proofs rests on the Lean kernel and Comparator, not on review.
+
+fidelity:
+  divergences: >-
+    A packing is a set of centres at mutual distance at least 2 (open unit balls pairwise
+    disjoint). Density is measured in balls centred at the origin and the asymptotic upper
+    density is the limsup of that fraction; it always lies in [0, 1], so the limsup is not a
+    junk value. A lattice is the image of Z^n under a linear map T with det T nonzero. No
+    other divergences known.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The definitions and statements in Challenge.lean were compared during preparation with
+    Gauss (1831), Thue (1892) and Fejes Tóth (1940). Comparator confirms that the solution
+    proves all three statements with the same definitions, using only propext, Quot.sound and
+    Classical.choice.
+
+alignment:
+  namespace: "Kepler"
+  statements:
+    - source: "Gauss (1831)"
+      lean: "Kepler.gauss_3d_covolume_ge"
+      module: "Challenge"
+      status: "proved"
+      note: "A 3D lattice unit-sphere packing has covolume at least 4 sqrt 2."
+    - source: "Gauss (1831)"
+      lean: "Kepler.gauss_3d_lattice_kepler_optimal"
+      module: "Challenge"
+      status: "proved"
+      note: "Lattice packings in 3D have upper density at most pi/sqrt(18), attained by FCC and by the non-lattice HCP packing."
+    - source: "Thue (1892); Fejes Tóth (1940)"
+      lean: "Kepler.thue_2d_kepler_optimal"
+      module: "Challenge"
+      status: "proved"
+      note: "Every 2D unit-disk packing has upper density at most pi/sqrt(12), attained by the hexagonal lattice."
+
+acknowledgements: "Built on Mathlib, in particular its Lebesgue measure on Euclidean space, ball volumes and determinants."

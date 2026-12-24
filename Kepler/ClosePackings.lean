@@ -25,17 +25,6 @@ noncomputable section
 
 /-! ### Part 1: 2D Hexagonal Lattice (`density = π / √12`) -/
 
-/-- Generator of the 2D hexagonal lattice with basis vectors `(2, 0)` and `(1, √3)`. -/
-def hexBasisMap : Euc 2 →ₗ[ℝ] Euc 2 where
-  toFun x := WithLp.toLp 2 ![2 * x 0 + x 1, √3 * x 1]
-  map_add' x y := by
-    ext i; fin_cases i <;> simp <;> ring
-  map_smul' c x := by
-    ext i; fin_cases i <;> simp <;> ring
-
-/-- The 2D hexagonal unit-disk packing. -/
-def hexPacking : Set (Euc 2) := latticeSet hexBasisMap
-
 theorem det_hexBasisMap : LinearMap.det hexBasisMap = 2 * √3 := by
   let b := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
   rw [← LinearMap.det_toMatrix b, Matrix.det_fin_two]
@@ -106,17 +95,6 @@ theorem upperDensity_hexPacking : upperDensity 2 hexPacking = Real.pi / √12 :=
   upperDensity_eq_of_tendsto tendsto_packingDensityAt_hexPacking
 
 /-! ### Part 2: 3D Face-Centered Cubic (FCC) Lattice (`density = π / √18`) -/
-
-/-- Generator of the 3D FCC lattice with basis vectors `(√2, √2, 0)`, `(√2, 0, √2)`, `(0, √2, √2)`. -/
-def fccBasisMap : Euc 3 →ₗ[ℝ] Euc 3 where
-  toFun x := WithLp.toLp 2 ![√2 * (x 0 + x 1), √2 * (x 0 + x 2), √2 * (x 1 + x 2)]
-  map_add' x y := by
-    ext i; fin_cases i <;> simp <;> ring
-  map_smul' c x := by
-    ext i; fin_cases i <;> simp <;> ring
-
-/-- The 3D face-centered cubic (FCC) unit-sphere packing. -/
-def fccPacking : Set (Euc 3) := latticeSet fccBasisMap
 
 theorem det_fccBasisMap : LinearMap.det fccBasisMap = -4 * √2 := by
   let b := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
@@ -212,24 +190,6 @@ theorem upperDensity_fccPacking : upperDensity 3 fccPacking = Real.pi / √18 :=
   upperDensity_eq_of_tendsto tendsto_packingDensityAt_fccPacking
 
 /-! ### Part 3: 3D Hexagonal Close-Packed (HCP) Non-Lattice Packing (`density = π / √18`) -/
-
-/-- Underlying 3D lattice generator for the HCP structure:
-basis `(2, 0, 0)`, `(1, √3, 0)`, `(0, 0, 4 * √(2 / 3))` with covolume `8 * √2`. -/
-def hcpBasisMap : Euc 3 →ₗ[ℝ] Euc 3 where
-  toFun x := WithLp.toLp 2 ![2 * x 0 + x 1, √3 * x 1, 4 * √(2 / 3) * x 2]
-  map_add' x y := by
-    ext i; fin_cases i <;> simp <;> ring
-  map_smul' c x := by
-    ext i; fin_cases i <;> simp <;> ring
-
-/-- The second layer offset `(1, 1 / √3, 2 * √(2 / 3))` in the HCP structure. -/
-def hcpOffset : Euc 3 :=
-  WithLp.toLp 2 ![1, 1 / √3, 2 * √(2 / 3)]
-
-/-- The 3D hexagonal close-packed (HCP) unit-sphere packing: a periodic union of two cosets of
-`latticeSet hcpBasisMap`. -/
-def hcpPacking : Set (Euc 3) :=
-  periodicSet hcpBasisMap ({0, hcpOffset} : Finset (Euc 3))
 
 theorem det_hcpBasisMap : LinearMap.det hcpBasisMap = 8 * √2 := by
   let b := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis

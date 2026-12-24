@@ -1,5 +1,6 @@
 module
 
+public import Kepler.Statement
 public import Kepler.Packing
 public import Kepler.Gauss3D
 public import Kepler.ClosePackings
